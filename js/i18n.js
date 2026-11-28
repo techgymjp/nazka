@@ -9,6 +9,7 @@ window.I18N = (() => {
       'title.tag': '立ち上がる地上絵を、撃ち抜け。',
       'title.best': 'ベストスコア {n}',
       'title.lang': 'English',
+      'title.android': 'Android アプリ版（Google Play）',  // @web-only
       'btn.start': '出撃する',
       'btn.loading': 'サウンドを準備中… {p}%',
       'btn.howto': '遊び方',
@@ -88,6 +89,7 @@ window.I18N = (() => {
       'title.tag': 'Shoot down the rising geoglyphs.',
       'title.best': 'Best score {n}',
       'title.lang': '日本語',
+      'title.android': 'Android app (Google Play)',  // @web-only
       'btn.start': 'Start Mission',
       'btn.loading': 'Preparing sound… {p}%',
       'btn.howto': 'How to Play',

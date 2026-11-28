@@ -23,12 +23,19 @@ fs.writeFileSync(path.join(out, 'js', 'build-info.js'), `// ビルド時に生�
 // 非表示にするだけだと「審査で見えない機能」が入ったままになる（App Store Guideline 5.6）ため
 const app = process.argv.includes('--app');
 if (app) {
-  const f = path.join(out, 'js', 'main.js');
-  const lines = fs.readFileSync(f, 'utf8').split('\n');
-  const kept = lines.filter(l => !l.includes('@web-only'));
-  if (kept.length === lines.length) throw new Error('@web-only not found in js/main.js');
-  const text = kept.join('\n');
-  if (/__nazka/.test(text)) throw new Error('js/main.js: window.__nazka が残っています');
-  fs.writeFileSync(f, text);
+  // 行末に @web-only を付けた行を取り除く（Google Play へのリンク、テスト・撮影用の window.__nazka など）
+  for (const file of ['index.html', 'js/main.js', 'js/i18n.js']) {
+    const f = path.join(out, file);
+    const lines = fs.readFileSync(f, 'utf8').split('\n');
+    const kept = lines.filter(l => !l.includes('@web-only'));
+    if (kept.length === lines.length) throw new Error(`@web-only not found in ${file}`);
+    fs.writeFileSync(f, kept.join('\n'));
+  }
+  // 取り除き忘れがあればビルドを止める
+  const banned = [/__nazka/, /play\.google\.com/i, /Google Play/i, /apps\.apple\.com/i, /storeLink/, /@web-only/];
+  for (const file of ['index.html', 'js/main.js', 'js/i18n.js', 'js/ads.js', 'js/glyphs.js']) {
+    const text = fs.readFileSync(path.join(out, file), 'utf8');
+    for (const b of banned) if (b.test(text)) throw new Error(`アプリ用のビルドに Web 版だけの要素が残っています: ${file} ${b}`);
+  }
 }
 console.log(`built web assets into www/ (${app ? 'app' : 'web'}, ads: ${mode}, version: ${version})`);
