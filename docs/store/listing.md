@@ -8,20 +8,20 @@ Play Console の「ストアの掲載情報」に貼り付けてください。�
 | 欄 | ファイル | サイズ |
 | --- | --- | --- |
 | アプリのアイコン | `icon-512.png` | 512 × 512 |
-| フィーチャーグラフィック | `ja/feature-graphic.png`（英語は `en/feature-graphic.png`） | 1024 × 500 |
-| スマートフォンのスクリーンショット | `ja/screenshot-1.png` 〜 `6.png`（英語は `en/`） | 1920 × 1080（横向き） |
+| フィーチャーグラフィック | `ja/feature-graphic.png`（英語は `en/`、スペイン語は `es/`） | 1024 × 500 |
+| スマートフォンのスクリーンショット | `ja/screenshot-1.png` 〜 `6.png`（英語は `en/`、スペイン語は `es/`） | 1920 × 1080（横向き） |
 
 スクリーンショットは 1 → 6 の順に並べてください（最初の 2〜3 枚が検索結果に出るので、遊びの面白さが伝わる順にしてあります）。
-ゲームは日本語・英語に対応しています（端末の言語で自動的に切り替わり、タイトル画面でも切り替えられます）。英語版のスクリーンショットは英語の画面で撮っています。
+ゲームは日本語・英語・スペイン語に対応しています（端末の言語で自動的に切り替わり、タイトル画面でも切り替えられます）。英語版・スペイン語版のスクリーンショットは、それぞれの言語の画面で撮っています。
 
-| # | 日本語のキャプション | 英語のキャプション |
-| --- | --- | --- |
-| 1 | 立ち上がるナスカの地上絵をロックオン！ | Lock on to the rising Nazca Lines |
-| 2 | 実在する27の地上絵を撃ち抜け | Hit 27 real Nazca geoglyphs |
-| 3 | 地上絵の反撃ミサイルをかわせ！ | Dodge the missiles they fire back |
-| 4 | ナスカ平原をリアルに再現 | The Nazca desert, recreated |
-| 5 | 地上絵図鑑で楽しく学べる | Learn with the geoglyph guide |
-| 6 | タイムと命中率でSランクを目指せ | Go for S rank |
+| # | 日本語のキャプション | 英語のキャプション | スペイン語のキャプション |
+| --- | --- | --- | --- |
+| 1 | 立ち上がるナスカの地上絵をロックオン！ | Lock on to the rising Nazca Lines | ¡Fija el blanco en las Líneas de Nazca! |
+| 2 | 実在する27の地上絵を撃ち抜け | Hit 27 real Nazca geoglyphs | Derriba 27 geoglifos reales de Nazca |
+| 3 | 地上絵の反撃ミサイルをかわせ！ | Dodge the missiles they fire back | ¡Esquiva los misiles que te disparan! |
+| 4 | ナスカ平原をリアルに再現 | The Nazca desert, recreated | El desierto de Nazca, recreado |
+| 5 | 地上絵図鑑で楽しく学べる | Learn with the geoglyph guide | Aprende con la guía de geoglifos |
+| 6 | タイムと命中率でSランクを目指せ | Go for S rank | Consigue el rango S |
 
 ## ASO の考え方
 
@@ -32,6 +32,8 @@ Play Console の「ストアの掲載情報」に貼り付けてください。�
 - 狙っている言葉
   - 日本語：ナスカの地上絵、地上絵、ナスカ、ペルー、世界遺産、古代文明、遺跡、3Dシューティング、ミサイル、ロックオン、図鑑、オフライン、無料
   - 英語：Nazca Lines, geoglyphs, Nazca, Peru, UNESCO World Heritage, ancient, 3D shooter, shooting game, missile, lock on, offline, free
+  - スペイン語：Líneas de Nazca, geoglifos, Nazca, Perú, Patrimonio de la Humanidad, civilización antigua, shooter 3D, juego de disparos, misil, sin conexión, gratis
+- スペイン語は、Play Console の「翻訳を管理」で **es-419（中南米）** と **es-ES（スペイン）** の両方に同じ文章を入れる（ペルーのゲームなので中南米向けを主に、どちらでも自然な言い回しにした）
 
 ---
 
@@ -58,7 +60,7 @@ Play Console の「ストアの掲載情報」に貼り付けてください。�
 ・撃ち抜いた地上絵は解説カードで紹介。「地上絵図鑑」でいつでも見返せる
 ・タイム、命中率、迎撃数で総合スコアとランク（S〜D）を競う
 ・オフラインでも遊べる。基本プレイ無料
-・日本語・英語に対応
+・日本語・英語・スペイン語に対応
 
 ■ 遊び方
 ・画面の左側をスワイプして移動（大きく倒すとダッシュ）
@@ -107,7 +109,7 @@ Meet 27 real geoglyphs, including the hummingbird, the monkey and the condor, an
 - Each hit unlocks a card about the figure; browse them all in the geoglyph guide
 - Compete for the best total score and rank (S to D) by time, accuracy and interceptions
 - Play offline. Free to play
-- Available in English and Japanese
+- Available in English, Japanese and Spanish
 
 ■ How to play
 - Swipe on the left side of the screen to run (push further to dash)
@@ -133,6 +135,55 @@ Great for
 
 ---
 
+## Español（es-419 / es-ES）
+
+### Nombre de la app（máx. 30 / 27）
+
+Líneas de Nazca: Stinger 3D
+
+### Descripción breve（máx. 80 / 79）
+
+¡Las Líneas de Nazca se levantan! Derriba 27 geoglifos reales en un shooter 3D.
+
+### Descripción completa
+
+¡Las Líneas de Nazca, en Perú, Patrimonio de la Humanidad de la UNESCO, se levantan del desierto!
+Carga al hombro tu lanzamisiles Stinger y derriba cada geoglifo gigante antes de que vuelva a caer en la arena, en este juego de disparos en 3D.
+Conoce 27 geoglifos reales, como el colibrí, el mono y el cóndor, y descubre los misterios de una civilización antigua mientras juegas.
+
+■ Características
+- Recorre libremente el desierto de Nazca recreado en 3D
+- Ajusta la mira y la elevación, fija el blanco y lanza misiles guiados
+- ¡Los geoglifos contraatacan! Corre hacia un lado en el último momento o intercepta sus misiles
+- Cada acierto desbloquea una ficha sobre la figura; consúltalas todas en la guía de geoglifos
+- Compite por la mejor puntuación y rango (de S a D) según tiempo, precisión e intercepciones
+- Juega sin conexión. Gratis
+- Disponible en español, inglés y japonés
+
+■ Cómo jugar
+- Desliza el dedo por el lado izquierdo de la pantalla para correr (más lejos para ir más rápido)
+- Desliza por el lado derecho para apuntar y ajustar la elevación
+- Mantén la mira sobre un geoglifo para fijar el blanco y toca FIRE
+- Cuando suene la alarma, se acerca un misil: corre hacia un lado para esquivarlo
+
+■ 27 geoglifos
+Colibrí, mono, araña, cóndor, orca, «astronauta», pelícano, garza (flamenco), loro, perro, lagarto, árbol, manos, flor, alga, pez, espiral, gato, fragata, humanoide hallado con IA, orca con cuchillo, serpiente de dos cabezas, llama, la «Familia» de Palpa, Candelabro de Paracas, trapecio, aguja e hilo.
+Cada figura se basa en un geoglifo real de Nazca y de las zonas cercanas de Palpa y Paracas, incluidos algunos hallados recientemente con ayuda de la inteligencia artificial.
+
+■ El paisaje de Nazca
+Desierto rojizo y cerros rocosos, líneas rectas y trapecios que se pierden en el horizonte, la carretera Panamericana que atraviesa el lagarto y la torre mirador.
+La música de inspiración andina acompaña tu aventura.
+
+Ideal para
+- Quienes disfrutan de las Líneas de Nazca, las ruinas antiguas y la historia
+- Quienes buscan un shooter 3D casual y rápido
+- Quienes disfrutan de las contrarreloj y de subir de rango
+
+* Las verdaderas Líneas de Nazca son Patrimonio de la Humanidad de la UNESCO (1994). ¡Solo se levantan en este juego!
+* Los dibujos de las líneas son recreaciones simplificadas de geoglifos reales.
+
+---
+
 ## リリースノートの例
 
 ```
@@ -142,4 +193,10 @@ Great for
 <en-US>
 First release.
 </en-US>
+<es-419>
+Primera versión.
+</es-419>
+<es-ES>
+Primera versión.
+</es-ES>
 ```

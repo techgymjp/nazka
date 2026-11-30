@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!-- ホーム画面に出る短い名前（日本語） -->
-    <string name="app_name">ナスカ×スティンガー</string>
-    <string name="title_activity_main">ナスカ×スティンガー</string>
+    <!-- ホーム画面に出る短い名前（既定＝英語。日本語は values-ja、スペイン語は values-es） -->
+    <string name="app_name">Nazca Stinger</string>
+    <string name="title_activity_main">Nazca Stinger</string>
     <string name="package_name">jp.techgym.nazka</string>
     <string name="custom_url_scheme">jp.techgym.nazka</string>
     <!-- AdMob のアプリ ID（Android アプリ「ナスカの地上絵をスティンガー砲で」） -->

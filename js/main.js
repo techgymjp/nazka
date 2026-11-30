@@ -1400,9 +1400,14 @@ function startGame() {
 $('startBtn').onclick = () => withInterstitial(startGame);
 $('howtoStart').onclick = () => withInterstitial(startGame);
 $('howtoBtn').onclick = () => show('howto');
-$('langBtn').onclick = () => I18N.toggle();
+// 言語ボタン（日本語 / English / Español）
+const langBtns = document.querySelectorAll('.langs [data-lang]');
+const markLang = () => langBtns.forEach(b => b.classList.toggle('on', b.dataset.lang === I18N.lang));
+langBtns.forEach(b => { b.onclick = () => I18N.set(b.dataset.lang); });
+markLang();
 // 言語を切り替えたら、動的に作る表示も作り直す
 I18N.onChange(() => {
+  markLang();
   updateTitleBest();
   setLoading(SND.ready ? 1 : (SND.progress || 0), SND.ready);
   if (!$('gallery').classList.contains('hidden')) fillGallery($('gList'), GLYPHS);

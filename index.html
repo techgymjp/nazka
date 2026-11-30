@@ -32,6 +32,7 @@
   button { font:inherit; font-size:18px; font-weight:bold; letter-spacing:.08em; color:var(--ink); cursor:pointer; border:none; border-radius:999px; padding:13px 34px;
     background:linear-gradient(#ffd99a,#e6a65a); box-shadow:0 4px 0 #8a5426,0 0 22px rgba(255,190,110,.4) }
   button.small { font-size:14px; padding:7px 18px; letter-spacing:.04em }
+  .langs { gap:8px } .langs button.on { background:rgba(255,210,150,.32); border-color:#ffd99a }
   button.sub { background:rgba(255,230,190,.12); color:#fff3d6; box-shadow:none; border:1px solid rgba(255,230,190,.4) }
   button:active { transform:translateY(2px) }
   .note { font-size:12px; opacity:.65; margin-top:14px; line-height:1.6 }
@@ -170,7 +171,7 @@
     <p class="bestline" id="titleBest"></p>
     <div class="btns" style="margin-top:18px"><button id="startBtn">出撃する</button></div>
     <div class="btns" style="margin-top:14px"><button id="howtoBtn" class="sub" data-i18n="btn.howto">遊び方</button><button id="galleryBtn" class="sub" data-i18n="btn.gallery">地上絵図鑑</button></div>
-    <div class="btns" style="margin-top:12px"><button id="langBtn" class="sub small" data-i18n="title.lang">English</button></div>
+    <div class="btns langs" style="margin-top:12px"><button class="sub small" data-lang="ja">日本語</button><button class="sub small" data-lang="en">English</button><button class="sub small" data-lang="es">Español</button></div>
     <p class="storeLink"><a href="https://play.google.com/store/apps/details?id=jp.techgym.nazka" target="_blank" rel="noopener" data-i18n="title.android">Android アプリ版（Google Play）</a></p> <!-- @web-only -->
   </div>
   <div id="legal">

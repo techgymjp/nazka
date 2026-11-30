@@ -1,5 +1,5 @@
-// 日本語 / 英語の切り替え
-// 端末の言語が日本語なら日本語、それ以外は英語。タイトル画面のボタンで切り替えられ、選んだ言語は保存する
+// 日本語 / 英語 / スペイン語の切り替え
+// 端末の言語が日本語なら日本語、スペイン語ならスペイン語、それ以外は英語。タイトル画面のボタンで切り替えられ、選んだ言語は保存する
 // HTML は data-i18n="キー"（中身を置き換え）、data-i18n-aria="キー"（aria-label）、data-i18n-href="キー"（リンク先）で指定する
 window.I18N = (() => {
   const D = {
@@ -8,7 +8,6 @@ window.I18N = (() => {
       'title.h1': '<small>NAZCA × STINGER</small>ナスカの地上絵を<br>スティンガー砲で',
       'title.tag': '立ち上がる地上絵を、撃ち抜け。',
       'title.best': 'ベストスコア {n}',
-      'title.lang': 'English',
       'title.android': 'Android アプリ版（Google Play）',  // @web-only
       'btn.start': '出撃する',
       'btn.loading': 'サウンドを準備中… {p}%',
@@ -88,7 +87,6 @@ window.I18N = (() => {
       'title.h1': '<small>NAZCA × STINGER</small>Nazca Lines:<br>Stinger Strike',
       'title.tag': 'Shoot down the rising geoglyphs.',
       'title.best': 'Best score {n}',
-      'title.lang': '日本語',
       'title.android': 'Android app (Google Play)',  // @web-only
       'btn.start': 'Start Mission',
       'btn.loading': 'Preparing sound… {p}%',
@@ -163,10 +161,92 @@ window.I18N = (() => {
       'share.over': 'I hit {n}/{total} Nazca geoglyphs in "Nazca Lines: Stinger Strike" before I was shot down… (survived {time}{cont})',
       'share.cont': ', continued {n}×',
     },
+    es: {
+      'doc.title': 'Líneas de Nazca: Ataque Stinger',
+      'title.h1': '<small>NAZCA × STINGER</small>Líneas de Nazca:<br>Ataque Stinger',
+      'title.tag': 'Derriba los geoglifos que se levantan.',
+      'title.best': 'Mejor puntuación {n}',
+      'title.android': 'App para Android (Google Play)',  // @web-only
+      'btn.start': 'Empezar misión',
+      'btn.loading': 'Preparando el sonido… {p}%',
+      'btn.howto': 'Cómo jugar',
+      'btn.gallery': 'Guía de geoglifos',
+      'btn.back': 'Volver',
+      'btn.resume': 'Continuar',
+      'btn.toTitle': 'Inicio',
+      'btn.retry': 'Jugar otra vez',
+      'btn.share': 'Compartir',
+      'btn.guide': 'Guía',
+      'legal.privacy': 'Política de privacidad',
+      'legal.privacyUrl': 'https://techgym.jp/privacy-policy-en/',
+      'legal.ads': 'Configuración de anuncios',
+      'hud.hits': 'Aciertos',
+      'hud.acc': 'Precisión',
+      'hud.miss': 'Perdidos',
+      'hud.elev': 'Elev.',
+      'hud.az': 'Rumbo',
+      'hud.pause': 'Pausa',
+      'hud.dirs': 'N,NE,E,SE,S,SO,O,NO',
+      'howto.h': 'Cómo jugar',
+      'howto.lead': 'El desierto de Nazca, Perú. Uno tras otro, los geoglifos se arrancan del suelo y <b>se ponen de pie</b>.<br>Derríbalos con tu Stinger antes de que vuelvan a caer en la arena. Acierta a los 27 lo más rápido y con la mayor precisión posible.',
+      'howto.pcMove': '<b>Moverse</b>: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> (<kbd>Shift</kbd> para correr) — busca una buena posición de tiro',
+      'howto.pcAim': '<b>Apuntar</b>: usa el ratón para ajustar el rumbo y la <b>elevación</b> (ajuste fino con <kbd>↑</kbd> <kbd>↓</kbd> o la rueda)',
+      'howto.pcFire': '<b>Disparar</b>: clic / <kbd>Space</kbd>. Mantén la mira sobre un geoglifo para <b>fijar el blanco</b> y guiar el misil',
+      'howto.tMove': '<b>Moverse</b>: desliza el dedo por el lado izquierdo de la pantalla (más lejos para correr)',
+      'howto.tAim': '<b>Apuntar</b>: desliza por el lado derecho (arriba y abajo cambia la <b>elevación</b>)',
+      'howto.tFire': '<b>Disparar</b>: botón <b>FIRE</b>. Mantén la mira sobre un geoglifo para <b>fijar el blanco</b> y guiar el misil',
+      'howto.fall': 'Pasado un tiempo, el geoglifo <b>vuelve a caer al suelo</b> (cada uno perdido resta puntos)',
+      'howto.enemy': 'Los geoglifos en pie <b>te disparan misiles</b>. ¡Un impacto y se acaba la partida!<br>Cuando suene la alarma, <b>corre hacia un lado</b> en el último momento o <b>derriba el misil</b>',
+      'howto.score': 'Puntuación = aciertos + tiempo + precisión + intercepciones − perdidos',
+      'howto.pcPause': '<kbd>Esc</kbd> para pausar, <kbd>M</kbd> para silenciar',
+      'howto.tPause': 'Toca el botón <b>Ⅱ</b> de arriba para pausar',
+      'howto.note': 'Cada figura se basa en un geoglifo real de Nazca y de las zonas cercanas de Palpa y Paracas (los dibujos están simplificados).<br>Las verdaderas Líneas de Nazca son Patrimonio de la Humanidad de la UNESCO (1994). ¡Solo se levantan en este juego!',
+      'pause.h': 'En pausa',
+      'cont.h1': '<small>¿CONTINUAR?</small>¡Derribado!',
+      'cont.note': 'Mira un anuncio hasta el final para continuar desde aquí (quedan {n})',
+      'cont.watch': 'Ver un anuncio para continuar',
+      'cont.loading': 'Cargando el anuncio…',
+      'cont.fail': 'No se pudo cargar el anuncio',
+      'cont.no': 'Rendirse ({s})',
+      'gallery.h': 'Guía de las Líneas de Nazca',
+      'gallery.note': 'El pueblo nazca creó estas figuras entre aproximadamente el 100 a. C. y el 700 d. C., retirando las piedras rojizas de la superficie para dejar a la vista el suelo más claro que hay debajo.',
+      'over.h1': '<small>FIN DE LA PARTIDA</small>Derribado…',
+      'over.stats': 'Aguantaste <b>{time}</b><br>Geoglifos alcanzados <b>{n} / {total}</b>　Precisión <b>{acc}%</b>　Intercepciones <b>{ic}</b>',
+      'over.cont': 'Continuaciones: {n}',
+      'result.h': '¡Todos los geoglifos derribados!',
+      'result.order': 'Geoglifos en el orden en que los alcanzaste',
+      'result.newBest': '🏆 ¡Nuevo récord personal!',
+      'result.best': 'Récord personal {n}',
+      'score.hits': 'Bonus por aciertos', 'score.hitsD': '{n} × 1000',
+      'score.time': 'Bonus de tiempo', 'score.timeD': '{time} (segundos por debajo de 15 min × 40)',
+      'score.acc': 'Bonus de precisión', 'score.accD': '{p}% ({h}/{s} disparos)',
+      'score.ic': 'Bonus por intercepción', 'score.icD': '{n} misiles derribados × 800',
+      'score.miss': 'Penalización por perdidos', 'score.missD': '{n} volvieron a caer × −500',
+      'msg.start': '¡Atento a los geoglifos que se levantan!',
+      'msg.reload': 'Recargando…',
+      'msg.returned': 'Perdido: un geoglifo volvió a caer al suelo ({n})',
+      'msg.intercept': '¡Misil interceptado! +800',
+      'msg.enemyLaunch': '⚠ ¡{name} disparó un misil!',
+      'msg.warn': '⚠ Misil acercándose {d} m',
+      'msg.dodge': '　¡Corre hacia un lado!',
+      'msg.copied': 'Resultado copiado',
+      'msg.continued': '¡Continúa! ({n}/{max})',
+      'lock.on': 'BLANCO FIJADO ── {name}',
+      'lock.seek': 'Buscando el blanco…',
+      'card.no': 'Geoglifo alcanzado {n}/{total}',
+      'share.title': 'Líneas de Nazca: Ataque Stinger',
+      'share.dialog': 'Comparte tu resultado',
+      'share.clear': '¡Derribé los {total} geoglifos de Nazca en {time} en «Líneas de Nazca: Ataque Stinger»! Puntuación {score} (rango {rank}){cont}',
+      'share.over': 'Alcancé {n}/{total} geoglifos de Nazca en «Líneas de Nazca: Ataque Stinger» antes de que me derribaran… (aguanté {time}{cont})',
+      'share.cont': ', con {n} continuaciones',
+    },
   };
   let lang = 'ja';
   try { lang = localStorage.getItem('nazka_lang') || ''; } catch (e) { lang = ''; }
-  if (lang !== 'ja' && lang !== 'en') lang = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
+  if (!D[lang]) {
+    const nav = (navigator.language || '').toLowerCase();
+    lang = nav.startsWith('ja') ? 'ja' : nav.startsWith('es') ? 'es' : 'en';
+  }
   const listeners = [];
   function t(key, vars) {
     let s = (D[lang] && D[lang][key]) ?? D.ja[key] ?? key;
@@ -189,7 +269,7 @@ window.I18N = (() => {
   return {
     get lang() { return lang; },
     t, apply, set,
-    toggle() { set(lang === 'ja' ? 'en' : 'ja'); },
+    langs: Object.keys(D),
     onChange(f) { listeners.push(f); },
   };
 })();
