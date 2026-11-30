@@ -184,19 +184,45 @@ Ideal para
 
 ---
 
-## リリースノートの例
+## リリースノートの例（初回リリース・各言語 500 文字以内）
+
+スペイン語は es-419（中南米）と es-ES（スペイン）の両方に同じ文章を入れる。
 
 ```
 <ja-JP>
 はじめてのリリースです。
+・ナスカの砂漠で、立ち上がる地上絵をスティンガーで撃ち抜く3Dシューティング
+・ハチドリ、サル、コンドルなど、実在する27の地上絵が登場
+・撃ち抜いた地上絵の解説カードと「地上絵図鑑」
+・地上絵の反撃ミサイルをかわすか、迎撃しよう
+・タイム・命中率・迎撃数で総合スコアとランクを競う
+・日本語・英語・スペイン語に対応
 </ja-JP>
 <en-US>
 First release.
+- A 3D shooter: hit the Nazca Lines with a Stinger as they rise from the desert
+- 27 real geoglyphs, including the hummingbird, the monkey and the condor
+- A card for every geoglyph you hit, plus an in-game geoglyph guide
+- Dodge or shoot down the missiles the geoglyphs fire back
+- Compete for the best score and rank by time, accuracy and interceptions
+- Available in English, Japanese and Spanish
 </en-US>
 <es-419>
 Primera versión.
+- Un shooter 3D: derriba las Líneas de Nazca con un Stinger mientras se levantan del desierto
+- 27 geoglifos reales, como el colibrí, el mono y el cóndor
+- Una ficha por cada geoglifo que alcances y una guía de geoglifos en el juego
+- Esquiva o derriba los misiles que te disparan los geoglifos
+- Compite por la mejor puntuación y rango según tiempo, precisión e intercepciones
+- Disponible en español, inglés y japonés
 </es-419>
 <es-ES>
 Primera versión.
+- Un shooter 3D: derriba las Líneas de Nazca con un Stinger mientras se levantan del desierto
+- 27 geoglifos reales, como el colibrí, el mono y el cóndor
+- Una ficha por cada geoglifo que alcances y una guía de geoglifos en el juego
+- Esquiva o derriba los misiles que te disparan los geoglifos
+- Compite por la mejor puntuación y rango según tiempo, precisión e intercepciones
+- Disponible en español, inglés y japonés
 </es-ES>
 ```
