@@ -2,13 +2,14 @@
 
 - `<言語コード>/screenshots/1-lockon.jpg` 〜 `6-rank.jpg`：スクリーンショット 6 枚（1920×1080）。名前順に登録される
 - `<言語コード>/feature-graphic.png`：フィーチャーグラフィック（1024×500）
-- アイコン（`icon-512.png`）は置いていない（登録済みのアイコンを変えないため）
+- `icon-512.png`：アイコン（512×512。`docs/store/icon-512.png` と同じもの）
 
 | 言語 | スクリーンショット | フィーチャーグラフィックのタイトル | ゲーム画面 |
 | --- | --- | --- | --- |
 | ja-JP | 6 | ナスカの地上絵を／スティンガー砲で－3Dシューティング（登録済みのストア名） | 日本語 |
 | en-US | 6 | Nazca Lines: Stinger Strike 3D（登録済みのストア名） | 英語 |
 | es-419 | 6 | Líneas de Nazca: Stinger 3D（登録済みのストア名） | スペイン語 |
+| es-ES | 6 | es-419 と同じ画像 | スペイン語 |
 | pt-BR | 6 | Linhas de Nazca: Stinger 3D（登録済みのストア名） | ポルトガル語 |
 | de-DE | 6 | Nazca-Linien: Stinger 3D（登録済みのストア名） | ドイツ語 |
 | fr-FR | 6 | Lignes de Nazca : Stinger 3D（登録済みのストア名） | フランス語 |
