@@ -1400,10 +1400,11 @@ function startGame() {
 $('startBtn').onclick = () => withInterstitial(startGame);
 $('howtoStart').onclick = () => withInterstitial(startGame);
 $('howtoBtn').onclick = () => show('howto');
-// 言語ボタン（日本語 / English / Español）
-const langBtns = document.querySelectorAll('.langs [data-lang]');
-const markLang = () => langBtns.forEach(b => b.classList.toggle('on', b.dataset.lang === I18N.lang));
-langBtns.forEach(b => { b.onclick = () => I18N.set(b.dataset.lang); });
+// 言語メニュー（15 言語）
+const langSel = $('langSel');
+for (const { code, name } of I18N.langs) { const o = document.createElement('option'); o.value = code; o.textContent = name; langSel.append(o); }
+const markLang = () => { langSel.value = I18N.lang; };
+langSel.onchange = () => I18N.set(langSel.value);
 markLang();
 // 言語を切り替えたら、動的に作る表示も作り直す
 I18N.onChange(() => {

@@ -7,7 +7,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
-for (const item of ['index.html', 'js', 'vendor']) {
+for (const item of ['index.html', 'js', 'lang', 'vendor']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
@@ -24,7 +24,8 @@ fs.writeFileSync(path.join(out, 'js', 'build-info.js'), `// ビルド時に生�
 const app = process.argv.includes('--app');
 if (app) {
   // 行末に @web-only を付けた行を取り除く（Google Play へのリンク、テスト・撮影用の window.__nazka など）
-  for (const file of ['index.html', 'js/main.js', 'js/i18n.js']) {
+  const langFiles = fs.readdirSync(path.join(out, 'lang')).map(f => `lang/${f}`);
+  for (const file of ['index.html', 'js/main.js', ...langFiles]) {
     const f = path.join(out, file);
     const lines = fs.readFileSync(f, 'utf8').split('\n');
     const kept = lines.filter(l => !l.includes('@web-only'));
@@ -33,7 +34,7 @@ if (app) {
   }
   // 取り除き忘れがあればビルドを止める
   const banned = [/__nazka/, /play\.google\.com/i, /Google Play/i, /apps\.apple\.com/i, /storeLink/, /@web-only/];
-  for (const file of ['index.html', 'js/main.js', 'js/i18n.js', 'js/ads.js', 'js/glyphs.js']) {
+  for (const file of ['index.html', 'js/main.js', 'js/i18n.js', 'js/ads.js', 'js/glyphs.js', ...langFiles]) {
     const text = fs.readFileSync(path.join(out, file), 'utf8');
     for (const b of banned) if (b.test(text)) throw new Error(`アプリ用のビルドに Web 版だけの要素が残っています: ${file} ${b}`);
   }

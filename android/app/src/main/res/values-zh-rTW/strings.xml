@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ホーム画面に出る短い名前 -->
+    <string name="app_name">納斯卡刺針</string>
+    <string name="title_activity_main">納斯卡刺針</string>
+</resources>
