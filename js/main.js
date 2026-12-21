@@ -1267,7 +1267,7 @@ function show(id) {
   updateBanner();
 }
 // バナー広告：タイトル画面と結果（ゲームオーバー）画面だけ。プレイ中・ポーズ中・遊び方では出さない
-// （Google Play の「混乱させる広告」ポリシー対策：操作中の画面や、ボタンのすぐそばには出さない）
+// （ストアの「混乱させる広告」ポリシー対策：操作中の画面や、ボタンのすぐそばには出さない）
 function updateBanner() {
   const want = ['title', 'result', 'gameover'].includes(screen) && !adBusy;
   Ads.setBanner(want);
@@ -1277,7 +1277,7 @@ function updateTitleBest() {
   $('titleBest').textContent = best.score ? tr('title.best', { n: best.score.toLocaleString() }) : '';
 }
 // 全画面広告（アプリのみ）：1 ゲームが終わったあと、結果・ゲームオーバー画面から「もう一度」「タイトルへ」を押したときだけ。
-// Google Play の「混乱させる広告」ポリシー対策として、
+// ストアの「混乱させる広告」ポリシー対策として、
 //   ・起動直後の出撃、遊び方、ポーズからの再開など、ゲームの区切りでない操作では出さない
 //   ・前の全画面広告（またはアプリの起動）から 3 分たつまでは出さない
 //   ・読み込み済みのときだけ出す（読み込みを待って画面が止まらないように）
