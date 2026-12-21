@@ -1266,23 +1266,30 @@ function show(id) {
   if (id === 'title') updateTitleBest();
   updateBanner();
 }
-// バナー広告：タイトル・遊び方・ポーズ・結果（ゲームオーバー）画面だけ。プレイ中は操作ボタンと重なるので出さない
+// バナー広告：タイトル画面と結果（ゲームオーバー）画面だけ。プレイ中・ポーズ中・遊び方では出さない
+// （Google Play の「混乱させる広告」ポリシー対策：操作中の画面や、ボタンのすぐそばには出さない）
 function updateBanner() {
-  const want = ['title', 'howto', 'pause', 'result', 'gameover'].includes(screen) && !adBusy;
+  const want = ['title', 'result', 'gameover'].includes(screen) && !adBusy;
   Ads.setBanner(want);
   document.body.classList.toggle('banner', want && Ads.available);
 }
 function updateTitleBest() {
   $('titleBest').textContent = best.score ? tr('title.best', { n: best.score.toLocaleString() }) : '';
 }
-// 全画面広告：出撃・タイトルへ戻る・ポーズからの再開・もう一度 のたびに毎回出す（アプリのみ）
-async function withInterstitial(next) {
+// 全画面広告（アプリのみ）：1 ゲームが終わったあと、結果・ゲームオーバー画面から「もう一度」「タイトルへ」を押したときだけ。
+// Google Play の「混乱させる広告」ポリシー対策として、
+//   ・起動直後の出撃、遊び方、ポーズからの再開など、ゲームの区切りでない操作では出さない
+//   ・前の全画面広告（またはアプリの起動）から 3 分たつまでは出さない
+//   ・読み込み済みのときだけ出す（読み込みを待って画面が止まらないように）
+const INTERSTITIAL_GAP = 180 * 1000;
+let lastInterstitial = performance.now();
+async function afterGameBreak(next) {
   if (adBusy) return;
-  if (Ads.available) {
+  if (Ads.available && performance.now() - lastInterstitial >= INTERSTITIAL_GAP) {
     adBusy = true;
-    for (const s of ['title', 'howto', 'result', 'pause', 'gameover']) $(s).classList.add('hidden');
     updateBanner();
-    await Ads.showInterstitial(3000);
+    await Ads.showInterstitial(0);
+    lastInterstitial = performance.now();
     adBusy = false;
   }
   next();
@@ -1362,8 +1369,8 @@ if (plugin('App')) {
     if (adBusy) return;
     if (cont.active) { if (!cont.busy) { closeContinue(); showGameOver(); } return; }
     if (state === 'play' && !paused) pauseGame();
-    else if (state === 'play' && paused) withInterstitial(resumeGame);
-    else if (screen === 'howto') withInterstitial(goTitle);
+    else if (state === 'play' && paused) resumeGame();
+    else if (screen === 'howto') goTitle();
     else if (screen === 'gallery') show(state === 'result' ? 'result' : 'title');
     else if (state === 'dead') { /* 撃墜演出中は待つ */ }
     else plugin('App').exitApp();
@@ -1397,8 +1404,8 @@ function startGame() {
   if (!IS_TOUCH) requestLock();
   flashMsg(tr('msg.start'));
 }
-$('startBtn').onclick = () => withInterstitial(startGame);
-$('howtoStart').onclick = () => withInterstitial(startGame);
+$('startBtn').onclick = startGame;
+$('howtoStart').onclick = startGame;
 $('howtoBtn').onclick = () => show('howto');
 // 言語メニュー（15 言語）
 const langSel = $('langSel');
@@ -1413,19 +1420,19 @@ I18N.onChange(() => {
   setLoading(SND.ready ? 1 : (SND.progress || 0), SND.ready);
   if (!$('gallery').classList.contains('hidden')) fillGallery($('gList'), GLYPHS);
 });
-$('howtoBack').onclick = () => withInterstitial(goTitle);
-$('retryBtn').onclick = () => withInterstitial(startGame);
+$('howtoBack').onclick = goTitle;
+$('retryBtn').onclick = () => afterGameBreak(startGame);
 $('rShare').onclick = share;
 $('goShare').onclick = share;
-$('pauseResume').onclick = () => withInterstitial(resumeGame);
-$('pauseTitle').onclick = () => withInterstitial(goTitle);
+$('pauseResume').onclick = resumeGame;
+$('pauseTitle').onclick = goTitle;
 $('pauseBtn').onclick = e => { e.stopPropagation(); pauseGame(); };
 $('galleryBtn').onclick = () => { fillGallery($('gList'), GLYPHS); show('gallery'); };
 $('galleryBack').onclick = () => show(state === 'result' ? 'result' : 'title');
 $('rGalleryAll').onclick = () => { fillGallery($('gList'), GLYPHS); show('gallery'); };
-$('titleBtn').onclick = () => withInterstitial(goTitle);
-$('goRetry').onclick = () => withInterstitial(startGame);
-$('goTitle').onclick = () => withInterstitial(goTitle);
+$('titleBtn').onclick = () => afterGameBreak(goTitle);
+$('goRetry').onclick = () => afterGameBreak(startGame);
+$('goTitle').onclick = () => afterGameBreak(goTitle);
 
 // ============================================================
 //  入力
@@ -1466,7 +1473,7 @@ window.addEventListener('keydown', e => {
   keys[e.code] = true;
   if (e.code === 'Space') { e.preventDefault(); initAudio(); fire(); }
   if (e.code === 'KeyM') toggleMute();
-  if (e.code === 'KeyP') { if (paused) withInterstitial(resumeGame); else pauseGame(); }
+  if (e.code === 'KeyP') { if (paused) resumeGame(); else pauseGame(); }
   if (e.code.startsWith('Arrow')) e.preventDefault();
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });

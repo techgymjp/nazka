@@ -46,7 +46,7 @@ Capacitor で Android アプリにしています（ゲームのファイルは�
 | --- | --- |
 | パッケージ名 | `jp.techgym.nazka` |
 | 画面の向き | 横画面（sensorLandscape） |
-| 広告（AdMob） | バナー：タイトル・遊び方・ポーズ・結果画面の下中央／インタースティシャル：出撃・タイトルへ戻る・ポーズからの再開・もう一度 のたびに／リワード：撃墜されたときの「コンティニュー」（1 ゲーム 3 回まで） |
+| 広告（AdMob） | バナー：タイトル画面と結果画面の下中央／インタースティシャル：1 ゲームが終わったあとの「もう一度」「タイトルへ」のときだけ（前回から 3 分以上あけ、読み込み済みのときのみ。Google Play の「混乱させる広告」ポリシー対応）／リワード：撃墜されたときの「コンティニュー」（見るかどうかは遊ぶ人が選ぶ・1 ゲーム 3 回まで） |
 | ビルド | GitHub Actions（`.github/workflows/android.yml`）。既定ブランチの push で APK を Release `android-latest` に載せ、Secrets があれば Google Play 用の署名付き AAB を Artifact に上げる |
 | ストア掲載文の下書き | `docs/store/listing.md` |
 

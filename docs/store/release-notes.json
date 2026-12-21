@@ -1,0 +1,17 @@
+{
+  "ja-JP": "広告の表示を見直しました。全画面広告は、ゲームが終わったあとの区切りにだけ、間隔をあけて表示します。",
+  "en-US": "Improved how ads are shown. Full-screen ads now appear only at the break after a game ends, with time between them.",
+  "es-419": "Mejoramos cómo se muestran los anuncios. Los anuncios a pantalla completa solo aparecen al terminar una partida, con tiempo entre ellos.",
+  "pt-BR": "Melhoramos a exibição de anúncios. Anúncios em tela cheia agora aparecem só depois que uma partida termina, com intervalo entre eles.",
+  "de-DE": "Die Anzeige von Werbung wurde verbessert. Vollbildwerbung erscheint jetzt nur noch nach Spielende und mit Abstand zueinander.",
+  "fr-FR": "Amélioration de l'affichage des publicités. Les publicités plein écran n'apparaissent plus qu'à la fin d'une partie, espacées dans le temps.",
+  "it-IT": "Migliorata la visualizzazione degli annunci. Gli annunci a schermo intero ora compaiono solo a fine partita, a distanza di tempo l'uno dall'altro.",
+  "ko-KR": "광고 표시 방식을 개선했어요. 전체 화면 광고는 게임이 끝난 뒤에만, 간격을 두고 표시돼요.",
+  "zh-TW": "改善廣告的顯示方式。全螢幕廣告只會在一局遊戲結束後、間隔一段時間才顯示。",
+  "id": "Tampilan iklan diperbaiki. Iklan layar penuh kini hanya muncul setelah permainan selesai, dengan jeda di antaranya.",
+  "ru-RU": "Улучшен показ рекламы. Полноэкранная реклама теперь появляется только после окончания игры и не чаще, чем раз в несколько минут.",
+  "vi": "Cải thiện cách hiển thị quảng cáo. Quảng cáo toàn màn hình giờ chỉ xuất hiện sau khi kết thúc ván chơi, có khoảng cách giữa các lần.",
+  "tr-TR": "Reklam gösterimi iyileştirildi. Tam ekran reklamlar artık yalnızca oyun bittikten sonra ve aralıklı olarak gösteriliyor.",
+  "th": "ปรับปรุงการแสดงโฆษณา โฆษณาเต็มหน้าจอจะแสดงเฉพาะหลังจบเกม และเว้นระยะห่างระหว่างแต่ละครั้ง",
+  "ar": "حسّنّا طريقة عرض الإعلانات. تظهر الإعلانات بملء الشاشة الآن فقط بعد انتهاء اللعبة، مع فاصل زمني بينها."
+}

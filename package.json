@@ -1,6 +1,6 @@
 {
   "name": "nazka",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "ナスカの地上絵をスティンガー砲で — 立ち上がる地上絵を撃ち抜く 3D シューティング（Web / Android）",
   "scripts": {
