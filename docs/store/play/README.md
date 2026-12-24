@@ -7,7 +7,7 @@
 | 言語 | スクリーンショット | フィーチャーグラフィックのタイトル | ゲーム画面 |
 | --- | --- | --- | --- |
 | ja-JP | 6 | ナスカの地上絵を／スティンガー砲で－3Dシューティング（登録済みのストア名） | 日本語 |
-| en-US | 6 | Nazca Lines: Stinger Strike 3D（登録済みのストア名） | 英語 |
+| en-US | 6 | Nazca Lines: Missile Shooter（登録済みのストア名） | 英語 |
 | es-419 | 6 | Líneas de Nazca: Stinger 3D（登録済みのストア名） | スペイン語 |
 | es-ES | 6 | es-419 と同じ画像 | スペイン語 |
 | pt-BR | 6 | Linhas de Nazca: Stinger 3D（登録済みのストア名） | ポルトガル語 |
