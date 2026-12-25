@@ -1305,13 +1305,17 @@ function resumeGame() { if (state !== 'play') return; paused = false; show(null)
 
 // シェア（アプリでは Android の共有メニュー、Web では共有 API かコピー）
 let shareText = '';
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-nazka/';
+// シェアで共有する URL は Web 版（GitHub Pages）。共有文には全言語でハッシュタグ #techgym を付ける（二重には付けない）
+const SHARE_URL = 'https://techgymjp.github.io/nazka/';
+const SHARE_TAG = '#techgym';
+const withTag = text => (text.includes(SHARE_TAG) ? text : `${text} ${SHARE_TAG}`);
 async function share() {
   const nativeShare = plugin('Share');
   try {
-    if (nativeShare) { await nativeShare.share({ title: tr('share.title'), text: shareText, url: SHARE_URL, dialogTitle: tr('share.dialog') }); return; }
-    if (navigator.share) { await navigator.share({ title: tr('share.title'), text: shareText, url: SHARE_URL }); return; }
-    await navigator.clipboard.writeText(`${shareText} ${SHARE_URL}`);
+    const text = withTag(shareText);
+    if (nativeShare) { await nativeShare.share({ title: tr('share.title'), text, url: SHARE_URL, dialogTitle: tr('share.dialog') }); return; }
+    if (navigator.share) { await navigator.share({ title: tr('share.title'), text, url: SHARE_URL }); return; }
+    await navigator.clipboard.writeText(`${text} ${SHARE_URL}`);
     flashMsg(tr('msg.copied'));
   } catch (e) { /* キャンセル */ }
 }
